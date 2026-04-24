@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KnifeStorm Arena</title>
+    <script>
+        window.onerror = function(msg, url, line, col, error) {
+            let errDiv = document.createElement('div');
+            errDiv.style = "position:absolute; top:0; left:0; z-index:999999; background:red; color:white; padding:20px; font-size: 20px;";
+            errDiv.innerHTML = `<strong>Error:</strong> ${msg}<br><strong>Line:</strong> ${line}:${col}<br><strong>File:</strong> ${url}`;
+            document.body.appendChild(errDiv);
+        };
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container"></div>
+    
+    <div id="ui-layer">
+        <div id="hud" class="hidden">
+            <div class="hud-top">
+                <div class="stat-box">TIME: <span id="time-val">00:00</span></div>
+                <div class="stat-box">KILLS: <span id="kills-val">0</span></div>
+            </div>
+            <div class="leaderboard" id="leaderboard">
+            </div>
+        </div>
+
+        <div id="start-screen" class="overlay">
+            <div class="panel">
+                <h1 class="glow-text">KNIFESTORM<br><span>ARENA</span></h1>
+                <input type="text" id="player-name" placeholder="Enter Name" value="Ninja" maxlength="12">
+                <button id="play-btn" class="primary-btn">PLAY</button>
+                <div class="rarity-guide">
+                    <div class="r-item common">Common<br>Pwr 1</div>
+                    <div class="r-item rare">Rare<br>Pwr 2</div>
+                    <div class="r-item epic">Epic<br>Pwr 3</div>
+                    <div class="r-item legendary">Legendary<br>Pwr 4</div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div id="game-over" class="overlay hidden">
+            <div class="panel">
+                <h2 class="glow-text red">GAME OVER</h2>
+                <div class="stats-grid">
+                    <div>Rank<br><span id="final-rank">#1</span></div>
+                    <div>Knives<br><span id="final-knives">0</span></div>
+                    <div>Kills<br><span id="final-kills">0</span></div>
+                    <div>Time<br><span id="final-time">00:00</span></div>
+                </div>
+                <button id="restart-btn" class="primary-btn">RESTART</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.js"></script>
+    
+    <script src="js/Config.js?v=4"></script>
+    <script src="js/Systems.js?v=4"></script>
+    <script src="js/entities/Knife.js?v=4"></script>
+    <script src="js/entities/Environment.js?v=4"></script>
+    <script src="js/entities/Player.js?v=4"></script>
+    <script src="js/entities/Bot.js?v=4"></script>
+    <script src="js/GameScene.js?v=4"></script>
+    
+    <script>
+        window.addEventListener('load', () => {
+            const config = {
+                type: Phaser.AUTO,
+                width: window.innerWidth,
+                height: window.innerHeight,
+                parent: 'game-container',
+                scene: GameScene,
+                backgroundColor: '#0f172a',
+                scale: {
+                    mode: Phaser.Scale.RESIZE,
+                    autoCenter: Phaser.Scale.CENTER_BOTH
+                },
+                physics: {
+                    default: 'arcade',
+                    arcade: {
+                        gravity: { y: 0 },
+                        debug: false
+                    }
+                }
+            };
+            window.game = new Phaser.Game(config);
+        });
+    </script>
+</body>
+</html>

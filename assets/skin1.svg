@@ -1,0 +1,11 @@
+<svg width="32" height="64" viewBox="0 0 32 64" xmlns="http://www.w3.org/2000/svg">
+  <!-- Classic Dagger -->
+  <path d="M16 2 L22 30 L16 38 L10 30 Z" fill="#e2e8f0"/>
+  <path d="M16 2 L22 30 L16 38 Z" fill="#94a3b8"/> <!-- Shading -->
+  <!-- Crossguard -->
+  <rect x="6" y="36" width="20" height="4" fill="#fbbf24" rx="2"/>
+  <!-- Handle -->
+  <rect x="12" y="40" width="8" height="16" fill="#8B4513" rx="2"/>
+  <!-- Pommel -->
+  <circle cx="16" cy="58" r="4" fill="#fbbf24"/>
+</svg>
